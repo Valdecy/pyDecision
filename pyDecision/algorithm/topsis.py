@@ -30,11 +30,11 @@ def ranking(flow):
 
 # Function: TOPSIS
 def topsis_method(dataset, weights, criterion_type, graph = True, verbose = True):
-    X = np.copy(dataset)
+    X = np.array(dataset, dtype = float)
     w = np.copy(weights)
-    sum_cols = np.sum(X*X, axis = 0)
-    sum_cols = sum_cols**(1/2)
-    r_ij = X/sum_cols
+    # Scaling a column preserves its direction and keeps the squares in range.
+    X /= np.max(np.abs(X), axis = 0)
+    r_ij = X/np.linalg.norm(X, axis = 0)
     v_ij = r_ij*w
     p_ideal_A = np.zeros(X.shape[1])
     n_ideal_A = np.zeros(X.shape[1])
